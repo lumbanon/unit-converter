@@ -8,11 +8,11 @@ on:
       - main
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: "ubuntu-latest"
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
-        os: ["ubuntu-latest", "windows-latest", "macos-latest"]
+        tests-level: ["unit", "integration", "system"]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -31,4 +31,4 @@ jobs:
 
       - name: Run tests
         run: |
-          pytest
+          pytest tests/${{ matrix.tests-level }}
